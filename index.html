@@ -1,1 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jyoti Prakash Hospital | Gulganj, Chhatarpur</title>
+  <link rel="icon" type="image/png" href="jyotiprakash_hospital_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a2540;
+      --blue: #1565c0;
+      --sky: #e3f2fd;
+      --gold: #d4af37;
+      --gold-light: #fdf8e6;
+      --text: #1e293b;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(10, 37, 64, 0.08);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Top Info Strip */
+    .top-strip {
+      background: var(--navy);
+      color: #f1f5f9;
+      font-size: 0.85rem;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .top-strip span strong {
+      color: var(--gold);
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--white);
+      padding: 2px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+    }
+
+    .lang-btn {
+      background: var(--gold-light);
+      color: var(--navy);
+      border: 1.5px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0a2540 0%, #1565c0 100%);
+      color: var(--white);
+      padding: 60px 5% 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      font-size: 2.35rem;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 26px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 13px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-logo-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      border: 2px solid var(--gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-logo-card img {
+      width: 165px;
+      height: 165px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .hero-logo-card h3 {
+      color: var(--navy);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .hero-logo-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 4px 0 0;
+    }
+
+    /* Quick Highlights */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    .highlights {
+      margin-top: -34px;
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .highlight-card {
+      background: var(--white);
+      padding: 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--blue);
+      transition: transform 0.2s;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .highlight-card.gold-border {
+      border-top-color: var(--gold);
+    }
+
+    .highlight-card h4 {
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .highlight-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title span {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-title h2 {
+      color: var(--navy);
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* About Box */
+    .about-box {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--gold);
+    }
+
+    .about-box p {
+      font-size: 1.05rem;
+      color: #334155;
+      line-height: 1.8;
+    }
+
+    .about-meta {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .pill {
+      background: var(--sky);
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      transition: all 0.25s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--sky);
+      color: var(--blue);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact & Map Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .card-panel {
+      background: var(--white);
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-panel h3 {
+      color: var(--navy);
+      margin-bottom: 16px;
+      font-size: 1.25rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .info-list li {
+      font-size: 0.95rem;
+      color: #334155;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .info-list li strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 230px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: var(--blue);
+    }
+
+    .note-box {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 28px 5%;
+      border-top: 3px solid var(--gold);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      nav a {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-strip">
+    <span data-en="📍 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj (MP - 471301)"
+          data-hi="📍 15, कानपुर - सागर हाईवे, किदवई नगर, गुलगंज (म.प्र. - 471301)">
+      📍 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj (MP - 471301)
+    </span>
+    <span><strong data-en="Open All 7 Days:" data-hi="सभी 7 दिन खुला:">Open All 7 Days:</strong> 8:00 AM – 8:00 PM</span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand">
+      <img src="jyotiprakash_hospital_logo.png" alt="Jyoti Prakash Hospital Logo" />
+      <div class="brand-text">
+        <h1 data-en="Jyoti Prakash Hospital" data-hi="ज्योति प्रकाश अस्पताल">Jyoti Prakash Hospital</h1>
+        <p data-en="Gulganj, Chhatarpur (M.P.)" data-hi="गुलगंज, छतरपुर (म.प्र.)">Gulganj, Chhatarpur (M.P.)</p>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#about" data-en="About Us" data-hi="हमारे बारे में">About Us</a>
+      <a href="#services" data-en="Services" data-hi="सेवाएं">Services</a>
+      <a href="#contact" data-en="Location & Enquiry" data-hi="पता और संपर्क">Location & Enquiry</a>
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिंदी में देखें</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="badge" data-en="🏥 Trusted Healthcare & Surgical Center" data-hi="🏥 विश्वसनीय स्वास्थ्य सेवा एवं शल्य चिकित्सा केंद्र">
+          🏥 Trusted Healthcare & Surgical Center
+        </div>
+        <h2 data-en="Quality Medical & Surgical Care for All Ages in Gulganj"
+            data-hi="गुलगंज में सभी आयु वर्ग के लिए उच्च गुणवत्ता वाली चिकित्सा और सर्जरी सुविधा">
+          Quality Medical & Surgical Care for All Ages in Gulganj
+        </h2>
+        <p data-en="Conveniently located on Kanpur - Sagar Highway, Kidwai Nagar. Committed to patient comfort, safety, and reliable treatment seven days a week."
+           data-hi="कानपुर-सागर हाईवे, किदवई नगर में स्थित। मरीजों के आराम, सुरक्षा और भरोसेमंद इलाज के लिए सप्ताह के सातों दिन समर्पित।">
+          Conveniently located on Kanpur - Sagar Highway, Kidwai Nagar. Committed to patient comfort, safety, and reliable treatment seven days a week.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary" data-en="📅 Book Consultation" data-hi="📅 परामर्श बुक करें">📅 Book Consultation</a>
+          <a href="https://maps.google.com/?q=Jyoti+Prakash+Hospital+Gulganj+Chhatarpur" target="_blank" rel="noopener" class="btn-secondary"
+             data-en="🗺️ Open in Google Maps" data-hi="🗺️ गूगल मैप पर देखें">🗺️ Open in Google Maps</a>
+        </div>
+      </div>
+
+      <div class="hero-logo-card">
+        <img src="jyotiprakash_hospital_logo.png" alt="Jyoti Prakash Hospital Emblem" />
+        <h3 data-en="Jyoti Prakash Hospital" data-hi="ज्योति प्रकाश अस्पताल">Jyoti Prakash Hospital</h3>
+        <p data-en="Kidwai Nagar, Gulganj • 8:00 AM – 8:00 PM" data-hi="किदवई नगर, गुलगंज • सुबह 8:00 – रात 8:00">
+          Kidwai Nagar, Gulganj • 8:00 AM – 8:00 PM
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Info Highlights -->
+  <div class="container">
+    <div class="highlights">
+      <div class="highlight-card gold-border">
+        <h4 data-en="🕒 Daily OPD Timings" data-hi="🕒 प्रतिदिन खुलने का समय">🕒 Daily OPD Timings</h4>
+        <p data-en="Monday to Sunday (All 7 Days): 8:00 AM to 8:00 PM"
+           data-hi="सोमवार से रविवार (सभी 7 दिन): सुबह 8:00 बजे से रात 8:00 बजे तक">
+          Monday to Sunday (All 7 Days): 8:00 AM to 8:00 PM
+        </p>
+      </div>
+
+      <div class="highlight-card">
+        <h4 data-en="🩺 Medical & Surgical Care" data-hi="🩺 चिकित्सा एवं सर्जरी">🩺 Medical & Surgical Care</h4>
+        <p data-en="General consultations, treatments & surgery for patients of all ages."
+           data-hi="सभी आयु वर्ग के मरीजों के लिए सामान्य परामर्श, उपचार और शल्य चिकित्सा।">
+          General consultations, treatments & surgery for patients of all ages.
+        </p>
+      </div>
+
+      <div class="highlight-card gold-border">
+        <h4 data-en="♿ Wheelchair Accessibility" data-hi="♿ व्हीलचेयर-सुलभ पार्किंग">♿ Wheelchair Accessibility</h4>
+        <p data-en="Dedicated wheelchair-accessible parking lot for hassle-free patient visits."
+           data-hi="मरीजों और परिजनों की सुविधा के लिए व्हीलचेयर-सुलभ कार पार्किंग उपलब्ध।">
+          Dedicated wheelchair-accessible parking lot for hassle-free patient visits.
+        </p>
+      </div>
+
+      <div class="highlight-card">
+        <h4 data-en="🛣️ Easy Highway Access" data-hi="🛣️ हाईवे पर आसान पहुँच">🛣️ Easy Highway Access</h4>
+        <p data-en="15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (471301)."
+           data-hi="15, कानपुर - सागर हाईवे, किदवई नगर, गुलगंज, जिला छतरपुर (471301)।">
+          15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (471301).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Us -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <span data-en="About Hospital" data-hi="अस्पताल परिचय">About Hospital</span>
+        <h2 data-en="Dedicated to Community Health & Care" data-hi="समुदाय के स्वास्थ्य और देखभाल के लिए समर्पित">
+          Dedicated to Community Health & Care
+        </h2>
+      </div>
+
+      <div class="about-box">
+        <p data-en="Jyoti Prakash Hospital is a dedicated healthcare facility located in Gulganj, Chhatarpur, committed to providing high-quality medical care and surgical treatments to patients of all ages. Conveniently situated at 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, the hospital is easily accessible for both local residents and patients from neighboring towns. Backed by a team of experienced doctors who prioritize patient comfort and safety, we offer reliable medical consultations and treatments. Our facility features a wheelchair-accessible parking lot to ensure hassle-free visits for all patients. Jyoti Prakash Hospital operates seven days a week, from Monday to Sunday, between 8:00 AM and 8:00 PM."
+           data-hi="ज्योति प्रकाश अस्पताल (Jyoti Prakash Hospital) गुलगंज, छतरपुर (मध्य प्रदेश) का एक प्रमुख और विश्वसनीय स्वास्थ्य सेवा केंद्र है, जो सभी आयु वर्ग के मरीजों को उच्च गुणवत्ता वाली चिकित्सा सुविधाएं प्रदान करने के लिए समर्पित है। 15, कानपुर-सागर हाईवे, किदवई नगर, गुलगंज में स्थित यह अस्पताल न केवल स्थानीय निवासियों बल्कि आसपास के शहरों और गांवों के मरीजों के लिए भी आसानी से सुलभ है। हमारी अनुभवी डॉक्टरों की टीम मरीजों के आराम और सुरक्षा को सर्वोच्च प्राथमिकता देते हुए सामान्य चिकित्सा परामर्श, उपचार और शल्य चिकित्सा (सर्जरी) जैसी सेवाएं प्रदान करती है। मरीजों और उनके परिजनों की सुविधा के लिए अस्पताल में व्हीलचेयर-सुलभ पार्किंग की व्यवस्था भी उपलब्ध है। यह अस्पताल सोमवार से रविवार तक प्रतिदिन सुबह 8:00 बजे से रात 8:00 बजे तक अपनी सेवाएं देता है।">
+          Jyoti Prakash Hospital is a dedicated healthcare facility located in Gulganj, Chhatarpur, committed to providing high-quality medical care and surgical treatments to patients of all ages. Conveniently situated at 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, the hospital is easily accessible for both local residents and patients from neighboring towns. Backed by a team of experienced doctors who prioritize patient comfort and safety, we offer reliable medical consultations and treatments. Our facility features a wheelchair-accessible parking lot to ensure hassle-free visits for all patients. Jyoti Prakash Hospital operates seven days a week, from Monday to Sunday, between 8:00 AM and 8:00 PM.
+        </p>
+
+        <div class="about-meta">
+          <div class="pill" data-en="✔ Experienced Medical Team" data-hi="✔ अनुभवी डॉक्टरों की टीम">✔ Experienced Medical Team</div>
+          <div class="pill" data-en="✔ All Age Groups Treated" data-hi="✔ सभी आयु वर्ग का इलाज">✔ All Age Groups Treated</div>
+          <div class="pill" data-en="✔ Open 7 Days (8 AM – 8 PM)" data-hi="✔ 7 दिन खुला (सुबह 8 – रात 8)">✔ Open 7 Days (8 AM – 8 PM)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" style="background: #f1f5f9;">
+    <div class="container">
+      <div class="section-title">
+        <span data-en="Our Services" data-hi="हमारी सेवाएं">Our Services</span>
+        <h2 data-en="Core Healthcare Facilities" data-hi="प्रमुख चिकित्सा सुविधाएं">Core Healthcare Facilities</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🩺</div>
+          <h3 data-en="General Medicine & Consultation" data-hi="सामान्य चिकित्सा एवं परामर्श">General Medicine & Consultation</h3>
+          <p data-en="Accurate diagnosis, fever & infection management, blood pressure, diabetes, and routine health checkups."
+             data-hi="बुखार, संक्रमण, ब्लड प्रेशर, शुगर और अन्य सामान्य बीमारियों का सटीक परामर्श और विश्वसनीय उपचार।">
+            Accurate diagnosis, fever & infection management, blood pressure, diabetes, and routine health checkups.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏥</div>
+          <h3 data-en="Surgical Treatments" data-hi="शल्य चिकित्सा (सर्जरी)">Surgical Treatments</h3>
+          <p data-en="Safe and reliable surgical care performed by experienced doctors with complete focus on patient safety."
+             data-hi="अनुभवी डॉक्टरों द्वारा मरीजों की सुरक्षा और आराम को प्राथमिकता देते हुए शल्य चिकित्सा सुविधा।">
+            Safe and reliable surgical care performed by experienced doctors with complete focus on patient safety.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">👨‍👩‍👧‍👦</div>
+          <h3 data-en="All-Age Family Healthcare" data-hi="सभी आयु वर्ग की देखभाल">All-Age Family Healthcare</h3>
+          <p data-en="Comprehensive medical support tailored for children, adults, and senior citizens from Gulganj and nearby villages."
+             data-hi="गुलगंज और आसपास के गांवों के बच्चों, युवाओं और बुजुर्गों के लिए समर्पित स्वास्थ्य सेवाएं।">
+            Comprehensive medical support tailored for children, adults, and senior citizens from Gulganj and nearby villages.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">♿</div>
+          <h3 data-en="Wheelchair-Accessible Parking" data-hi="व्हीलचेयर-सुलभ पार्किंग">Wheelchair-Accessible Parking</h3>
+          <p data-en="Convenient highway entry and wheelchair-friendly parking space for elderly and differently-abled patients."
+             data-hi="बुजुर्ग और दिव्यांग मरीजों की आसान आवाजाही के लिए व्हीलचेयर-सुलभ पार्किंग व्यवस्था।">
+            Convenient highway entry and wheelchair-friendly parking space for elderly and differently-abled patients.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Map -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <span data-en="Visit or Contact Us" data-hi="संपर्क और लोकेशन">Visit or Contact Us</span>
+        <h2 data-en="Hospital Address & Patient Enquiry" data-hi="अस्पताल का पता और अपॉइंटमेंट पूछताछ">
+          Hospital Address & Patient Enquiry
+        </h2>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Address & Map -->
+        <div class="card-panel">
+          <h3 data-en="Hospital Details" data-hi="अस्पताल विवरण">Hospital Details</h3>
+          <ul class="info-list">
+            <li>
+              <strong data-en="Hospital Name:" data-hi="अस्पताल का नाम:">Hospital Name:</strong>
+              <span data-en="Jyoti Prakash Hospital" data-hi="ज्योति प्रकाश अस्पताल (Jyoti Prakash Hospital)">Jyoti Prakash Hospital</span>
+            </li>
+            <li>
+              <strong data-en="Full Address:" data-hi="पूरा पता:">Full Address:</strong>
+              <span data-en="15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Dist. Chhatarpur, Madhya Pradesh - 471301"
+                    data-hi="15, कानपुर - सागर हाईवे, किदवई नगर, गुलगंज, जिला छतरपुर, मध्य प्रदेश - 471301">
+                15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Dist. Chhatarpur, Madhya Pradesh - 471301
+              </span>
+            </li>
+            <li>
+              <strong data-en="Opening Hours:" data-hi="खुलने का समय:">Opening Hours:</strong>
+              <span data-en="Monday – Sunday (All 7 Days): 8:00 AM – 8:00 PM"
+                    data-hi="सोमवार से रविवार (सभी 7 दिन): सुबह 8:00 बजे से रात 8:00 बजे तक">
+                Monday – Sunday (All 7 Days): 8:00 AM – 8:00 PM
+              </span>
+            </li>
+            <li>
+              <strong data-en="Contact Phone / Email:" data-hi="संपर्क नंबर / ईमेल:">Contact Phone / Email:</strong>
+              <span id="displayPhone">+91-XXXXXXXXXX (Update Hospital Number)</span>
+            </li>
+          </ul>
+
+          <iframe
+            class="map-frame"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Gulganj%2C%20Chhatarpur%2C%20Madhya%20Pradesh%20471301&t=&z=14&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+
+        <!-- Enquiry Form -->
+        <div class="card-panel">
+          <h3 data-en="Quick Consultation Enquiry" data-hi="त्वरित परामर्श / अपॉइंटमेंट फॉर्म">Quick Consultation Enquiry</h3>
+          <form onsubmit="sendToWhatsApp(event)">
+            <div class="form-group">
+              <label data-en="Patient Name *" data-hi="मरीज़ का नाम *">Patient Name *</label>
+              <input type="text" id="pName" required placeholder="Enter full name / पूरा नाम लिखें" />
+            </div>
+
+            <div class="form-group">
+              <label data-en="Mobile Number *" data-hi="मोबाइल नंबर *">Mobile Number *</label>
+              <input type="tel" id="pPhone" required placeholder="10-digit mobile number" />
+            </div>
+
+            <div class="form-group">
+              <label data-en="Department / Purpose" data-hi="विभाग / उद्देश्य">Department / Purpose</label>
+              <select id="pService">
+                <option value="General Consultation">General Consultation (सामान्य परामर्श)</option>
+                <option value="Surgical Consultation">Surgical Consultation (सर्जरी परामर्श)</option>
+                <option value="Health Checkup">Routine Health Checkup (स्वास्थ्य जांच)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label data-en="Symptoms or Message" data-hi="समस्या या संदेश">Symptoms or Message</label>
+              <textarea id="pMsg" rows="3" placeholder="Briefly describe health concern or preferred visit time..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" data-en="Send Enquiry on WhatsApp" data-hi="व्हाट्सएप पर पूछताछ भेजें">
+              Send Enquiry on WhatsApp
+            </button>
+          </form>
+
+          <div class="note-box" data-en="Note: Hospital desk operates 8:00 AM – 8:00 PM daily. Wheelchair parking available at entrance."
+               data-hi="नोट: अस्पताल प्रतिदिन सुबह 8:00 से रात 8:00 बजे तक खुला रहता है। प्रवेश द्वार पर व्हीलचेयर पार्किंग उपलब्ध है।">
+            Note: Hospital desk operates 8:00 AM – 8:00 PM daily. Wheelchair parking available at entrance.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      <strong>Jyoti Prakash Hospital</strong> — 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (M.P.) 471301
+    </p>
+    <p style="margin-top: 6px; font-size: 0.82rem;">
+      © 2026 Jyoti Prakash Hospital. All Rights Reserved.
+    </p>
+  </footer>
+
+  <script>
+    // अस्पताल का व्हाट्सएप नंबर यहाँ अपडेट करें (बिना + या स्पेस के, जैसे 9198XXXXXXXX)
+    const HOSPITAL_WHATSAPP = "910000000000";
+
+    let currentLang = "en";
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      const btn = document.getElementById("langToggle");
+      btn.textContent = currentLang === "en" ? "हिंदी में देखें" : "View in English";
+
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const phone = document.getElementById("pPhone").value.trim();
+      const service = document.getElementById("pService").value;
+      const msg = document.getElementById("pMsg").value.trim();
+
+      if (HOSPITAL_WHATSAPP === "910000000000") {
+        alert(currentLang === "en"
+          ? "Please update the hospital's official WhatsApp number in the code before going live."
+          : "कृपया वेबसाइट लाइव करने से पहले कोड में अस्पताल का आधिकारिक WhatsApp नंबर अपडेट करें।");
+        return;
+      }
+
+      const text = `*New Patient Enquiry - Jyoti Prakash Hospital*%0A` +
+                   `*Name:* ${encodeURIComponent(name)}%0A` +
+                   `*Mobile:* ${encodeURIComponent(phone)}%0A` +
+                   `*Service:* ${encodeURIComponent(service)}%0A` +
+                   `*Details:* ${encodeURIComponent(msg || "N/A")}`;
+
+      window.open(`https://wa.me/${HOSPITAL_WHATSAPP}?text=${text}`, "_blank");
+    }
+  </script>
+</body>
+</html>
