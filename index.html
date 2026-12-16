@@ -43,6 +43,121 @@
       overflow-x: hidden;
     }
 
+    /* ==========================================
+       4-PART BOOK-PAGE TEAR LOGO SHUTTER
+    ========================================== */
+    #logoShutter {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: all;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+
+    #logoShutter.done {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .shutter-quad {
+      position: absolute;
+      width: 50vw;
+      height: 50vh;
+      background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+      overflow: hidden;
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
+      will-change: transform, opacity;
+      box-shadow: inset 0 0 25px rgba(9, 30, 58, 0.08);
+    }
+
+    .shutter-quad::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      pointer-events: none;
+    }
+
+    /* Center Logo Split across 4 Quadrants */
+    .shutter-logo-piece {
+      position: absolute;
+      width: min(320px, 68vw);
+      height: min(320px, 68vw);
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    /* Top-Left Quadrant */
+    .quad-tl {
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+      border-bottom: 1.5px dashed rgba(212, 175, 55, 0.7);
+      border-right: 1.5px dashed rgba(212, 175, 55, 0.7);
+    }
+    .quad-tl .shutter-logo-piece {
+      bottom: calc(-0.5 * min(320px, 68vw));
+      right: calc(-0.5 * min(320px, 68vw));
+    }
+
+    /* Top-Right Quadrant */
+    .quad-tr {
+      top: 0;
+      right: 0;
+      transform-origin: top right;
+      border-bottom: 1.5px dashed rgba(212, 175, 55, 0.7);
+      border-left: 1.5px dashed rgba(212, 175, 55, 0.7);
+    }
+    .quad-tr .shutter-logo-piece {
+      bottom: calc(-0.5 * min(320px, 68vw));
+      left: calc(-0.5 * min(320px, 68vw));
+    }
+
+    /* Bottom-Left Quadrant */
+    .quad-bl {
+      bottom: 0;
+      left: 0;
+      transform-origin: bottom left;
+      border-top: 1.5px dashed rgba(212, 175, 55, 0.7);
+      border-right: 1.5px dashed rgba(212, 175, 55, 0.7);
+    }
+    .quad-bl .shutter-logo-piece {
+      top: calc(-0.5 * min(320px, 68vw));
+      right: calc(-0.5 * min(320px, 68vw));
+    }
+
+    /* Bottom-Right Quadrant */
+    .quad-br {
+      bottom: 0;
+      right: 0;
+      transform-origin: bottom right;
+      border-top: 1.5px dashed rgba(212, 175, 55, 0.7);
+      border-left: 1.5px dashed rgba(212, 175, 55, 0.7);
+    }
+    .quad-br .shutter-logo-piece {
+      top: calc(-0.5 * min(320px, 68vw));
+      left: calc(-0.5 * min(320px, 68vw));
+    }
+
+    /* Book-Page Tear Opening Animation */
+    #logoShutter.open .quad-tl {
+      transform: translate(-105%, -105%) rotate3d(1, -1, 0, 58deg) skew(-6deg, -4deg);
+      opacity: 0;
+    }
+    #logoShutter.open .quad-tr {
+      transform: translate(105%, -105%) rotate3d(1, 1, 0, 58deg) skew(6deg, 4deg);
+      opacity: 0;
+    }
+    #logoShutter.open .quad-bl {
+      transform: translate(-105%, 105%) rotate3d(-1, -1, 0, 58deg) skew(6deg, 4deg);
+      opacity: 0;
+    }
+    #logoShutter.open .quad-br {
+      transform: translate(105%, 105%) rotate3d(-1, 1, 0, 58deg) skew(-6deg, -4deg);
+      opacity: 0;
+    }
+
     /* Top Strip */
     .top-bar {
       background: var(--navy);
@@ -63,13 +178,13 @@
 
     /* Header */
     header {
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 1000;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-      padding: 12px 5%;
+      padding: 10px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -79,29 +194,31 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
     }
 
+    /* Enlarged Header Logo */
     .brand img {
-      width: 54px;
-      height: 54px;
+      width: 68px;
+      height: 68px;
       object-fit: contain;
       border-radius: 50%;
-      border: 2px solid var(--gold);
+      border: 2.5px solid var(--gold);
       background: var(--white);
-      padding: 2px;
+      padding: 3px;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
     }
 
     .brand-info h1 {
-      font-size: 1.15rem;
+      font-size: 1.22rem;
       color: var(--navy);
       font-weight: 800;
       line-height: 1.2;
     }
 
     .brand-info span {
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       color: var(--blue);
       font-weight: 600;
     }
@@ -144,7 +261,7 @@
     .hero {
       background: linear-gradient(135deg, #091e3a 0%, #1565c0 100%);
       color: var(--white);
-      padding: 58px 5% 74px;
+      padding: 54px 5% 70px;
       position: relative;
       overflow: hidden;
     }
@@ -153,7 +270,7 @@
       max-width: 1140px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 32px;
       align-items: center;
     }
@@ -217,31 +334,35 @@
       font-size: 0.94rem;
     }
 
+    /* Enlarged Hero Logo Card */
     .hero-card {
       background: var(--white);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 26px 22px;
       text-align: center;
-      border: 2px solid var(--gold);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
 
     .hero-card img {
-      width: 150px;
-      height: 150px;
+      width: 245px;
+      max-width: 100%;
+      height: auto;
+      max-height: 220px;
       object-fit: contain;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      display: inline-block;
     }
 
     .hero-card h3 {
       color: var(--navy);
-      font-size: 1.12rem;
+      font-size: 1.22rem;
       font-weight: 800;
     }
 
     .hero-card p {
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       margin: 4px 0 0;
     }
 
@@ -276,7 +397,7 @@
       margin-top: 4px;
     }
 
-    /* 1. Doctors Section (Moved High like Metro City Hospital) */
+    /* 1. Doctors Section */
     .doctors-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -476,7 +597,7 @@
       line-height: 1.78;
     }
 
-    /* 4. Appointment Booking Section (Placed Below Facilities & Above Locations/Questions) */
+    /* 4. Appointment Booking Section */
     .booking-wrapper {
       background: linear-gradient(135deg, #091e3a 0%, #103b73 100%);
       border-radius: 22px;
@@ -622,7 +743,7 @@
       background: var(--blue);
     }
 
-    /* 5. Locations Dropdown & Separate Questions Section */
+    /* 5. Locations Dropdown & Separate General Questions Form */
     .bottom-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -701,10 +822,30 @@
       .booking-wrapper {
         padding: 24px 18px;
       }
+      .brand img {
+        width: 58px;
+        height: 58px;
+      }
     }
   </style>
 </head>
 <body>
+
+  <!-- 4-Part Book-Page Tear Logo Shutter -->
+  <div id="logoShutter" aria-hidden="true">
+    <div class="shutter-quad quad-tl">
+      <img src="jyotiprakash_hospital_logo.png" alt="" class="shutter-logo-piece" />
+    </div>
+    <div class="shutter-quad quad-tr">
+      <img src="jyotiprakash_hospital_logo.png" alt="" class="shutter-logo-piece" />
+    </div>
+    <div class="shutter-quad quad-bl">
+      <img src="jyotiprakash_hospital_logo.png" alt="" class="shutter-logo-piece" />
+    </div>
+    <div class="shutter-quad quad-br">
+      <img src="jyotiprakash_hospital_logo.png" alt="" class="shutter-logo-piece" />
+    </div>
+  </div>
 
   <!-- Top Strip -->
   <div class="top-bar">
@@ -765,7 +906,7 @@
     </div>
   </section>
 
-  <!-- SECTION 1: Doctors & Specialists (Moved Higher with Interactive Dropdowns) -->
+  <!-- SECTION 1: Doctors & Specialists -->
   <section id="doctors">
     <div class="container">
       <div class="sec-head">
@@ -774,7 +915,6 @@
       </div>
 
       <div class="doctors-grid">
-        <!-- Doctor Card 1 -->
         <div class="doctor-card">
           <div class="doc-header">
             <div class="doc-avatar">🩺</div>
@@ -799,7 +939,6 @@
           </div>
         </div>
 
-        <!-- Doctor Card 2 -->
         <div class="doctor-card">
           <div class="doc-header">
             <div class="doc-avatar">🏥</div>
@@ -962,7 +1101,7 @@
     </div>
   </section>
 
-  <!-- SECTION 4: Appointment Booking (Below Facilities & Above Locations/Questions) -->
+  <!-- SECTION 4: Appointment Booking -->
   <section id="booking">
     <div class="container">
       <div class="booking-wrapper">
@@ -1074,15 +1213,14 @@
       </div>
 
       <div class="bottom-grid">
-        <!-- Location Dropdown + Map -->
         <div class="panel-card">
           <h3 data-en="📍 Hospital Location & Directions" data-hi="📍 अस्पताल का पता और मैप">📍 Hospital Location & Directions</h3>
 
-          <select class="loc-select" id="branchSelector" onchange="updateLocationInfo()">
+          <select class="loc-select" id="branchSelector">
             <option value="gulganj">Main Hospital — Kidwai Nagar, Gulganj (Chhatarpur)</option>
           </select>
 
-          <div class="loc-details" id="locDetailsBox">
+          <div class="loc-details">
             <p><strong data-en="Address:" data-hi="पता:">Address:</strong> 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Dist. Chhatarpur, MP - 471301</p>
             <p style="margin-top:6px;"><strong data-en="Timings:" data-hi="समय:">Timings:</strong> Monday – Sunday, 8:00 AM – 8:00 PM</p>
             <p style="margin-top:6px;"><strong data-en="Parking:" data-hi="पार्किंग:">Parking:</strong> Wheelchair-accessible car parking available</p>
@@ -1096,7 +1234,6 @@
           </iframe>
         </div>
 
-        <!-- Separate General Questions Box -->
         <div class="panel-card">
           <h3 data-en="💬 Ask a General Question" data-hi="💬 कोई सामान्य सवाल पूछें">💬 Ask a General Question</h3>
           <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;"
@@ -1141,14 +1278,26 @@
   </footer>
 
   <script>
-    // 1. Update Hospital's Official WhatsApp Number & UPI ID below before final handover:
-    const HOSPITAL_WHATSAPP = "910000000000"; // Example: "919826012345"
+    // Pre-open 4-Part Book-Page Tear Shutter Trigger
+    window.addEventListener("load", () => {
+      const shutter = document.getElementById("logoShutter");
+      if (shutter) {
+        setTimeout(() => {
+          shutter.classList.add("open");
+          setTimeout(() => {
+            shutter.classList.add("done");
+          }, 1200);
+        }, 550);
+      }
+    });
+
+    // Update Hospital's Official WhatsApp Number & UPI ID before final handover:
+    const HOSPITAL_WHATSAPP = "910000000000";
     const HOSPITAL_UPI_ID = "hospital-upi@bank";
 
     let currentLang = "en";
     let selectedPaymentMode = "hospital";
 
-    // Set minimum date for booking to today
     const dateInput = document.getElementById("bDate");
     if (dateInput) {
       dateInput.min = new Date().toISOString().split("T")[0];
