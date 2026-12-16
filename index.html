@@ -7,20 +7,21 @@
   <link rel="icon" type="image/png" href="jyotiprakash_hospital_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0a2540;
+      --navy: #091e3a;
       --blue: #1565c0;
-      --sky: #e3f2fd;
+      --blue-soft: #e8f1fc;
       --gold: #d4af37;
-      --gold-light: #fdf8e6;
+      --gold-soft: #fdf8e7;
       --text: #1e293b;
       --muted: #475569;
       --bg: #f8fafc;
       --white: #ffffff;
-      --radius: 14px;
-      --shadow: 0 10px 28px rgba(10, 37, 64, 0.08);
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(9, 30, 58, 0.07);
     }
 
     * {
@@ -35,18 +36,18 @@
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
     }
 
-    /* Top Info Strip */
-    .top-strip {
+    /* Top Strip */
+    .top-bar {
       background: var(--navy);
       color: #f1f5f9;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       padding: 8px 5%;
       display: flex;
       justify-content: space-between;
@@ -56,17 +57,18 @@
       border-bottom: 2px solid var(--gold);
     }
 
-    .top-strip span strong {
+    .top-bar strong {
       color: var(--gold);
     }
 
     /* Header */
     header {
-      background: var(--white);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
       padding: 12px 5%;
       display: flex;
       justify-content: space-between;
@@ -91,14 +93,14 @@
       padding: 2px;
     }
 
-    .brand-text h1 {
+    .brand-info h1 {
       font-size: 1.15rem;
       color: var(--navy);
       font-weight: 800;
       line-height: 1.2;
     }
 
-    .brand-text p {
+    .brand-info span {
       font-size: 0.8rem;
       color: var(--blue);
       font-weight: 600;
@@ -107,14 +109,14 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     nav a {
       text-decoration: none;
       color: var(--navy);
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       transition: color 0.2s;
     }
 
@@ -123,53 +125,40 @@
     }
 
     .lang-btn {
-      background: var(--gold-light);
+      background: var(--gold-soft);
       color: var(--navy);
       border: 1.5px solid var(--gold);
       padding: 7px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: 0.2s;
     }
 
     .lang-btn:hover {
       background: var(--gold);
-      color: var(--navy);
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #0a2540 0%, #1565c0 100%);
+      background: linear-gradient(135deg, #091e3a 0%, #1565c0 100%);
       color: var(--white);
-      padding: 60px 5% 70px;
+      padding: 58px 5% 74px;
       position: relative;
       overflow: hidden;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
+    .hero-inner {
       max-width: 1140px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 36px;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
       align-items: center;
     }
 
-    .badge {
+    .hero-pill {
       display: inline-block;
       background: rgba(212, 175, 55, 0.18);
       border: 1px solid var(--gold);
@@ -178,297 +167,381 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero h2 {
-      font-size: 2.35rem;
-      line-height: 1.25;
-      margin-bottom: 16px;
+      font-size: 2.3rem;
+      line-height: 1.24;
       font-weight: 800;
+      margin-bottom: 14px;
     }
 
     .hero p {
-      font-size: 1.05rem;
       color: #e2e8f0;
-      margin-bottom: 26px;
-      max-width: 620px;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+      max-width: 610px;
     }
 
-    .hero-actions {
+    .hero-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .btn-primary {
+    .btn-gold {
       background: var(--gold);
       color: var(--navy);
-      padding: 13px 24px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 13px 22px;
       border-radius: 10px;
       text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 13px 20px;
+      border-radius: 10px;
+      text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.2s;
+      font-size: 0.94rem;
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .hero-logo-card {
-      background: rgba(255, 255, 255, 0.97);
+    .hero-card {
+      background: var(--white);
       border-radius: 20px;
-      padding: 28px;
+      padding: 24px;
       text-align: center;
       border: 2px solid var(--gold);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
     }
 
-    .hero-logo-card img {
-      width: 165px;
-      height: 165px;
+    .hero-card img {
+      width: 150px;
+      height: 150px;
       object-fit: contain;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .hero-logo-card h3 {
+    .hero-card h3 {
       color: var(--navy);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
     }
 
-    .hero-logo-card p {
+    .hero-card p {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin: 4px 0 0;
     }
 
-    /* Quick Highlights */
+    /* Container & Sections */
     .container {
       max-width: 1140px;
       margin: 0 auto;
       padding: 0 5%;
     }
 
-    .highlights {
-      margin-top: -34px;
-      position: relative;
-      z-index: 10;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .highlight-card {
-      background: var(--white);
-      padding: 22px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border-top: 4px solid var(--blue);
-      transition: transform 0.2s;
-    }
-
-    .highlight-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .highlight-card.gold-border {
-      border-top-color: var(--gold);
-    }
-
-    .highlight-card h4 {
-      color: var(--navy);
-      font-size: 1rem;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .highlight-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Sections */
     section {
-      padding: 64px 0;
+      padding: 60px 0;
     }
 
-    .section-title {
+    .sec-head {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
-    .section-title span {
+    .sec-head span {
       color: var(--blue);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
 
-    .section-title h2 {
+    .sec-head h2 {
       color: var(--navy);
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 800;
       margin-top: 4px;
     }
 
-    /* About Box */
-    .about-box {
+    /* 1. Doctors Section (Moved High like Metro City Hospital) */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .doctor-card {
       background: var(--white);
-      border-radius: 18px;
-      padding: 36px;
+      border-radius: var(--radius);
+      padding: 24px;
       box-shadow: var(--shadow);
-      border-left: 6px solid var(--gold);
+      border-top: 4px solid var(--gold);
     }
 
-    .about-box p {
-      font-size: 1.05rem;
-      color: #334155;
-      line-height: 1.8;
-    }
-
-    .about-meta {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid #e2e8f0;
+    .doc-header {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 14px;
+      margin-bottom: 14px;
     }
 
-    .pill {
-      background: var(--sky);
+    .doc-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--blue-soft);
       color: var(--navy);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .doc-header h3 {
+      color: var(--navy);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .doc-header p {
+      color: var(--blue);
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
-    /* Services Grid */
+    .dropdown-toggle {
+      width: 100%;
+      background: var(--blue-soft);
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dropdown-toggle:hover {
+      background: #dbeafe;
+    }
+
+    .dropdown-body {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border-left: 3px solid var(--blue);
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .dropdown-body.open {
+      display: block;
+    }
+
+    /* 2. Expandable Services */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 20px;
     }
 
     .service-card {
       background: var(--white);
-      padding: 26px;
       border-radius: var(--radius);
+      padding: 24px;
       box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0;
-      transition: all 0.25s ease;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.2s;
     }
 
     .service-card:hover {
       border-color: var(--gold);
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
 
-    .service-icon {
-      width: 46px;
-      height: 46px;
-      background: var(--sky);
-      color: var(--blue);
+    .srv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .srv-icon {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 14px;
+      font-size: 1.35rem;
+    }
+
+    .srv-expand-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .service-card h3 {
       color: var(--navy);
-      font-size: 1.1rem;
-      margin-bottom: 8px;
+      font-size: 1.08rem;
+      margin-bottom: 6px;
     }
 
     .service-card p {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
-    /* Contact & Map Grid */
-    .contact-grid {
+    .srv-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+
+    .srv-details.open {
+      display: block;
+    }
+
+    /* 3. Facilities & About */
+    .facilities-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
     }
 
-    .card-panel {
+    .fac-card {
+      background: var(--white);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--blue);
+    }
+
+    .fac-card.gold {
+      border-left-color: var(--gold);
+    }
+
+    .fac-card h4 {
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .fac-card p {
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .about-card {
       background: var(--white);
       padding: 28px;
       border-radius: 18px;
       box-shadow: var(--shadow);
-    }
-
-    .card-panel h3 {
-      color: var(--navy);
-      margin-bottom: 16px;
-      font-size: 1.25rem;
-    }
-
-    .info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .info-list li {
-      font-size: 0.95rem;
+      border-top: 4px solid var(--gold);
       color: #334155;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.98rem;
+      line-height: 1.78;
     }
 
-    .info-list li strong {
-      color: var(--navy);
+    /* 4. Appointment Booking Section (Placed Below Facilities & Above Locations/Questions) */
+    .booking-wrapper {
+      background: linear-gradient(135deg, #091e3a 0%, #103b73 100%);
+      border-radius: 22px;
+      padding: 36px;
+      color: var(--white);
+      box-shadow: 0 16px 38px rgba(9, 30, 58, 0.18);
+      border: 2px solid var(--gold);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .booking-info h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--gold);
+    }
+
+    .booking-info p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .fee-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .fee-box strong {
+      color: #fde68a;
       display: block;
-      margin-bottom: 2px;
+      font-size: 1rem;
+      margin-bottom: 4px;
     }
 
-    .map-frame {
-      width: 100%;
-      height: 230px;
-      border: 0;
-      border-radius: 12px;
+    .booking-form-card {
+      background: var(--white);
+      color: var(--text);
+      padding: 26px;
+      border-radius: 16px;
     }
 
-    /* Form */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .form-group {
       margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       color: var(--navy);
       margin-bottom: 5px;
     }
@@ -477,13 +550,12 @@
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 11px 12px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .form-group input:focus,
@@ -492,30 +564,111 @@
       border-color: var(--blue);
     }
 
-    .submit-btn {
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pay-choice {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--navy);
+      background: #f8fafc;
+      transition: 0.2s;
+    }
+
+    .pay-choice.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+    }
+
+    .upi-panel {
+      display: none;
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--navy);
+    }
+
+    .upi-panel.show {
+      display: block;
+    }
+
+    .btn-submit {
       width: 100%;
       background: var(--navy);
       color: var(--white);
       border: none;
       padding: 13px;
       border-radius: 10px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: 0.2s;
     }
 
-    .submit-btn:hover {
+    .btn-submit:hover {
       background: var(--blue);
     }
 
-    .note-box {
-      margin-top: 12px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 8px 12px;
-      border-radius: 8px;
+    /* 5. Locations Dropdown & Separate Questions Section */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .panel-card {
+      background: var(--white);
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-card h3 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .loc-select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--blue);
+      border-radius: 10px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--blue-soft);
+      margin-bottom: 14px;
+      font-family: inherit;
+    }
+
+    .loc-details {
+      font-size: 0.92rem;
+      color: #334155;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      border-radius: 12px;
     }
 
     /* Footer */
@@ -525,16 +678,18 @@
       text-align: center;
       padding: 28px 5%;
       border-top: 3px solid var(--gold);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     footer strong {
       color: var(--white);
     }
 
-    @media (max-width: 820px) {
-      .hero-grid,
-      .contact-grid {
+    @media (max-width: 840px) {
+      .hero-inner,
+      .booking-grid,
+      .bottom-grid,
+      .form-row {
         grid-template-columns: 1fr;
       }
       .hero h2 {
@@ -543,264 +698,433 @@
       nav a {
         display: none;
       }
+      .booking-wrapper {
+        padding: 24px 18px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="top-strip">
-    <span data-en="📍 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj (MP - 471301)"
-          data-hi="📍 15, कानपुर - सागर हाईवे, किदवई नगर, गुलगंज (म.प्र. - 471301)">
-      📍 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj (MP - 471301)
+  <!-- Top Strip -->
+  <div class="top-bar">
+    <span data-en="📍 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (MP - 471301)"
+          data-hi="📍 15, कानपुर - सागर हाईवे, किदवई नगर, गुलगंज, छतरपुर (म.प्र. - 471301)">
+      📍 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (MP - 471301)
     </span>
-    <span><strong data-en="Open All 7 Days:" data-hi="सभी 7 दिन खुला:">Open All 7 Days:</strong> 8:00 AM – 8:00 PM</span>
+    <span><strong data-en="OPD Hours (Mon–Sun):" data-hi="ओपीडी समय (सोम–रवि):">OPD Hours (Mon–Sun):</strong> 8:00 AM – 8:00 PM</span>
   </div>
 
   <!-- Header -->
   <header>
     <a href="#" class="brand">
       <img src="jyotiprakash_hospital_logo.png" alt="Jyoti Prakash Hospital Logo" />
-      <div class="brand-text">
+      <div class="brand-info">
         <h1 data-en="Jyoti Prakash Hospital" data-hi="ज्योति प्रकाश अस्पताल">Jyoti Prakash Hospital</h1>
-        <p data-en="Gulganj, Chhatarpur (M.P.)" data-hi="गुलगंज, छतरपुर (म.प्र.)">Gulganj, Chhatarpur (M.P.)</p>
+        <span data-en="Gulganj, Chhatarpur (M.P.)" data-hi="गुलगंज, छतरपुर (म.प्र.)">Gulganj, Chhatarpur (M.P.)</span>
       </div>
     </a>
 
     <nav>
-      <a href="#about" data-en="About Us" data-hi="हमारे बारे में">About Us</a>
+      <a href="#doctors" data-en="Doctors" data-hi="डॉक्टर">Doctors</a>
       <a href="#services" data-en="Services" data-hi="सेवाएं">Services</a>
-      <a href="#contact" data-en="Location & Enquiry" data-hi="पता और संपर्क">Location & Enquiry</a>
-      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिंदी में देखें</button>
+      <a href="#facilities" data-en="Facilities" data-hi="सुविधाएं">Facilities</a>
+      <a href="#booking" data-en="Book Appointment" data-hi="अपॉइंटमेंट">Book Appointment</a>
+      <a href="#location-questions" data-en="Location & Questions" data-hi="पता और सवाल">Location & Questions</a>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">हिंदी में देखें</button>
     </nav>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="hero-grid">
+    <div class="hero-inner">
       <div>
-        <div class="badge" data-en="🏥 Trusted Healthcare & Surgical Center" data-hi="🏥 विश्वसनीय स्वास्थ्य सेवा एवं शल्य चिकित्सा केंद्र">
-          🏥 Trusted Healthcare & Surgical Center
+        <div class="hero-pill" data-en="🏥 Trusted Healthcare & Surgical Care • Open All 7 Days"
+             data-hi="🏥 विश्वसनीय स्वास्थ्य एवं शल्य चिकित्सा केंद्र • सभी 7 दिन खुला">
+          🏥 Trusted Healthcare & Surgical Care • Open All 7 Days
         </div>
-        <h2 data-en="Quality Medical & Surgical Care for All Ages in Gulganj"
-            data-hi="गुलगंज में सभी आयु वर्ग के लिए उच्च गुणवत्ता वाली चिकित्सा और सर्जरी सुविधा">
-          Quality Medical & Surgical Care for All Ages in Gulganj
+        <h2 data-en="Compassionate Medical & Surgical Care in Gulganj"
+            data-hi="गुलगंज में सभी आयु वर्ग के लिए भरोसेमंद चिकित्सा और सर्जरी सुविधा">
+          Compassionate Medical & Surgical Care in Gulganj
         </h2>
-        <p data-en="Conveniently located on Kanpur - Sagar Highway, Kidwai Nagar. Committed to patient comfort, safety, and reliable treatment seven days a week."
-           data-hi="कानपुर-सागर हाईवे, किदवई नगर में स्थित। मरीजों के आराम, सुरक्षा और भरोसेमंद इलाज के लिए सप्ताह के सातों दिन समर्पित।">
-          Conveniently located on Kanpur - Sagar Highway, Kidwai Nagar. Committed to patient comfort, safety, and reliable treatment seven days a week.
+        <p data-en="Situated at 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj. Experienced doctors, wheelchair-accessible parking, and daily consultations from 8:00 AM to 8:00 PM."
+           data-hi="15, कानपुर-सागर हाईवे, किदवई नगर, गुलगंज में स्थित। अनुभवी डॉक्टर, व्हीलचेयर-सुलभ पार्किंग और प्रतिदिन सुबह 8:00 से रात 8:00 बजे तक परामर्श।">
+          Situated at 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj. Experienced doctors, wheelchair-accessible parking, and daily consultations from 8:00 AM to 8:00 PM.
         </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn-primary" data-en="📅 Book Consultation" data-hi="📅 परामर्श बुक करें">📅 Book Consultation</a>
-          <a href="https://maps.google.com/?q=Jyoti+Prakash+Hospital+Gulganj+Chhatarpur" target="_blank" rel="noopener" class="btn-secondary"
-             data-en="🗺️ Open in Google Maps" data-hi="🗺️ गूगल मैप पर देखें">🗺️ Open in Google Maps</a>
+        <div class="hero-btns">
+          <a href="#booking" class="btn-gold" data-en="📅 Book Appointment Now" data-hi="📅 अभी अपॉइंटमेंट बुक करें">📅 Book Appointment Now</a>
+          <a href="#location-questions" class="btn-outline" data-en="📍 View Location & Ask Question" data-hi="📍 लोकेशन देखें और सवाल पूछें">📍 View Location & Ask Question</a>
         </div>
       </div>
 
-      <div class="hero-logo-card">
-        <img src="jyotiprakash_hospital_logo.png" alt="Jyoti Prakash Hospital Emblem" />
+      <div class="hero-card">
+        <img src="jyotiprakash_hospital_logo.png" alt="Jyoti Prakash Hospital Logo" />
         <h3 data-en="Jyoti Prakash Hospital" data-hi="ज्योति प्रकाश अस्पताल">Jyoti Prakash Hospital</h3>
-        <p data-en="Kidwai Nagar, Gulganj • 8:00 AM – 8:00 PM" data-hi="किदवई नगर, गुलगंज • सुबह 8:00 – रात 8:00">
-          Kidwai Nagar, Gulganj • 8:00 AM – 8:00 PM
-        </p>
+        <p data-en="15, Kanpur - Sagar Highway, Gulganj" data-hi="15, कानपुर - सागर हाईवे, गुलगंज">15, Kanpur - Sagar Highway, Gulganj</p>
       </div>
     </div>
   </section>
 
-  <!-- Quick Info Highlights -->
-  <div class="container">
-    <div class="highlights">
-      <div class="highlight-card gold-border">
-        <h4 data-en="🕒 Daily OPD Timings" data-hi="🕒 प्रतिदिन खुलने का समय">🕒 Daily OPD Timings</h4>
-        <p data-en="Monday to Sunday (All 7 Days): 8:00 AM to 8:00 PM"
-           data-hi="सोमवार से रविवार (सभी 7 दिन): सुबह 8:00 बजे से रात 8:00 बजे तक">
-          Monday to Sunday (All 7 Days): 8:00 AM to 8:00 PM
-        </p>
+  <!-- SECTION 1: Doctors & Specialists (Moved Higher with Interactive Dropdowns) -->
+  <section id="doctors">
+    <div class="container">
+      <div class="sec-head">
+        <span data-en="Medical Team" data-hi="हमारी चिकित्सा टीम">Medical Team</span>
+        <h2 data-en="Experienced Doctors & Specialists" data-hi="अनुभवी डॉक्टर एवं विशेषज्ञ">Experienced Doctors & Specialists</h2>
       </div>
 
-      <div class="highlight-card">
-        <h4 data-en="🩺 Medical & Surgical Care" data-hi="🩺 चिकित्सा एवं सर्जरी">🩺 Medical & Surgical Care</h4>
-        <p data-en="General consultations, treatments & surgery for patients of all ages."
-           data-hi="सभी आयु वर्ग के मरीजों के लिए सामान्य परामर्श, उपचार और शल्य चिकित्सा।">
-          General consultations, treatments & surgery for patients of all ages.
-        </p>
-      </div>
+      <div class="doctors-grid">
+        <!-- Doctor Card 1 -->
+        <div class="doctor-card">
+          <div class="doc-header">
+            <div class="doc-avatar">🩺</div>
+            <div>
+              <h3 data-en="Senior General Physician" data-hi="वरिष्ठ जनरल फिजिशियन">Senior General Physician</h3>
+              <p data-en="General Medicine & All-Age Consultation" data-hi="सामान्य चिकित्सा एवं सभी आयु वर्ग परामर्श">General Medicine & All-Age Consultation</p>
+            </div>
+          </div>
+          <button class="dropdown-toggle" onclick="toggleDropdown('doc1')">
+            <span data-en="View Qualifications & Specialties" data-hi="योग्यता और विशेषज्ञता देखें">View Qualifications & Specialties</span>
+            <span>▼</span>
+          </button>
+          <div class="dropdown-body" id="doc1">
+            <p data-en="• Specializes in fever, infections, blood pressure, diabetes, respiratory care, and pediatric-to-senior consultations."
+               data-hi="• बुखार, संक्रमण, ब्लड प्रेशर, शुगर, श्वसन रोग और बच्चों से लेकर बुजुर्गों तक के सामान्य उपचार में विशेषज्ञ।">
+              • Specializes in fever, infections, blood pressure, diabetes, respiratory care, and pediatric-to-senior consultations.
+            </p>
+            <p style="margin-top:6px;" data-en="• OPD Timings: Monday – Sunday (8:00 AM – 8:00 PM)"
+               data-hi="• ओपीडी समय: सोमवार – रविवार (सुबह 8:00 – रात 8:00)">
+              • OPD Timings: Monday – Sunday (8:00 AM – 8:00 PM)
+            </p>
+          </div>
+        </div>
 
-      <div class="highlight-card gold-border">
-        <h4 data-en="♿ Wheelchair Accessibility" data-hi="♿ व्हीलचेयर-सुलभ पार्किंग">♿ Wheelchair Accessibility</h4>
-        <p data-en="Dedicated wheelchair-accessible parking lot for hassle-free patient visits."
-           data-hi="मरीजों और परिजनों की सुविधा के लिए व्हीलचेयर-सुलभ कार पार्किंग उपलब्ध।">
-          Dedicated wheelchair-accessible parking lot for hassle-free patient visits.
-        </p>
-      </div>
-
-      <div class="highlight-card">
-        <h4 data-en="🛣️ Easy Highway Access" data-hi="🛣️ हाईवे पर आसान पहुँच">🛣️ Easy Highway Access</h4>
-        <p data-en="15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (471301)."
-           data-hi="15, कानपुर - सागर हाईवे, किदवई नगर, गुलगंज, जिला छतरपुर (471301)।">
-          15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (471301).
-        </p>
+        <!-- Doctor Card 2 -->
+        <div class="doctor-card">
+          <div class="doc-header">
+            <div class="doc-avatar">🏥</div>
+            <div>
+              <h3 data-en="Consultant General Surgeon" data-hi="परामर्शदाता जनरल सर्जन">Consultant General Surgeon</h3>
+              <p data-en="Surgical Treatments & Post-Op Care" data-hi="शल्य चिकित्सा (सर्जरी) एवं देखभाल">Surgical Treatments & Post-Op Care</p>
+            </div>
+          </div>
+          <button class="dropdown-toggle" onclick="toggleDropdown('doc2')">
+            <span data-en="View Surgical Expertise & Schedule" data-hi="सर्जरी विशेषज्ञता और समय देखें">View Surgical Expertise & Schedule</span>
+            <span>▼</span>
+          </button>
+          <div class="dropdown-body" id="doc2">
+            <p data-en="• Dedicated to safe surgical procedures, wound management, minor & major surgical consultations with strict patient safety standards."
+               data-hi="• मरीजों की पूर्ण सुरक्षा के साथ सामान्य एवं विशेष शल्य चिकित्सा (सर्जरी) और घाव देखभाल में अनुभवी।">
+              • Dedicated to safe surgical procedures, wound management, minor & major surgical consultations with strict patient safety standards.
+            </p>
+            <p style="margin-top:6px;" data-en="• Available all 7 days at Kidwai Nagar, Gulganj branch."
+               data-hi="• किदवई नगर, गुलगंज अस्पताल में सप्ताह के सातों दिन उपलब्ध।">
+              • Available all 7 days at Kidwai Nagar, Gulganj branch.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- About Us -->
-  <section id="about">
+  <!-- SECTION 2: Expandable Medical & Surgical Services -->
+  <section id="services" style="background: #f1f5f9;">
     <div class="container">
-      <div class="section-title">
-        <span data-en="About Hospital" data-hi="अस्पताल परिचय">About Hospital</span>
-        <h2 data-en="Dedicated to Community Health & Care" data-hi="समुदाय के स्वास्थ्य और देखभाल के लिए समर्पित">
-          Dedicated to Community Health & Care
+      <div class="sec-head">
+        <span data-en="Clinical Departments" data-hi="चिकित्सा विभाग">Clinical Departments</span>
+        <h2 data-en="Our Healthcare Services (Click to Expand)" data-hi="हमारी स्वास्थ्य सेवाएं (विस्तार से देखने के लिए क्लिक करें)">
+          Our Healthcare Services (Click to Expand)
         </h2>
       </div>
 
-      <div class="about-box">
+      <div class="services-grid">
+        <div class="service-card" onclick="toggleDropdown('srv1')">
+          <div class="srv-top">
+            <div class="srv-icon">🩺</div>
+            <span class="srv-expand-badge" data-en="+ Details" data-hi="+ विवरण">+ Details</span>
+          </div>
+          <h3 data-en="General Medicine & OPD" data-hi="सामान्य चिकित्सा एवं ओपीडी">General Medicine & OPD</h3>
+          <p data-en="Comprehensive diagnosis and treatment for seasonal and chronic illnesses."
+             data-hi="मौसमी और पुरानी बीमारियों का सटीक निदान और विश्वसनीय उपचार।">
+            Comprehensive diagnosis and treatment for seasonal and chronic illnesses.
+          </p>
+          <div class="srv-details" id="srv1"
+               data-en="Includes treatment for viral fever, typhoid, malaria, hypertension (BP), diabetes, gastric issues, and routine health checkups for all age groups."
+               data-hi="इसमें वायरल बुखार, टाइफाइड, मलेरिया, ब्लड प्रेशर, शुगर, पेट संबंधी रोग और सभी आयु वर्ग के लिए नियमित स्वास्थ्य जांच शामिल है।">
+            Includes treatment for viral fever, typhoid, malaria, hypertension (BP), diabetes, gastric issues, and routine health checkups for all age groups.
+          </div>
+        </div>
+
+        <div class="service-card" onclick="toggleDropdown('srv2')">
+          <div class="srv-top">
+            <div class="srv-icon">🔪</div>
+            <span class="srv-expand-badge" data-en="+ Details" data-hi="+ विवरण">+ Details</span>
+          </div>
+          <h3 data-en="Surgical Care (सर्जरी)" data-hi="शल्य चिकित्सा (सर्जरी)">Surgical Care (सर्जरी)</h3>
+          <p data-en="Safe surgical consultations and procedures led by experienced doctors."
+             data-hi="अनुभवी डॉक्टरों के नेतृत्व में सुरक्षित सर्जरी परामर्श और उपचार।">
+            Safe surgical consultations and procedures led by experienced doctors.
+          </p>
+          <div class="srv-details" id="srv2"
+               data-en="Pre-operative evaluation, minor and general surgical treatments, dressing, suture care, and attentive post-surgery recovery monitoring."
+               data-hi="सर्जरी से पूर्व जांच, सामान्य एवं माइनर सर्जरी, ड्रेसिंग, टांकों की देखभाल और ऑपरेशन के बाद की निगरानी।">
+            Pre-operative evaluation, minor and general surgical treatments, dressing, suture care, and attentive post-surgery recovery monitoring.
+          </div>
+        </div>
+
+        <div class="service-card" onclick="toggleDropdown('srv3')">
+          <div class="srv-top">
+            <div class="srv-icon">👨‍👩‍👧‍👦</div>
+            <span class="srv-expand-badge" data-en="+ Details" data-hi="+ विवरण">+ Details</span>
+          </div>
+          <h3 data-en="All-Age Family Care" data-hi="सभी आयु वर्ग की देखभाल">All-Age Family Care</h3>
+          <p data-en="Dedicated medical attention for children, adults, and senior citizens."
+             data-hi="बच्चों, युवाओं और बुजुर्गों के लिए समर्पित चिकित्सा देखभाल।">
+            Dedicated medical attention for children, adults, and senior citizens.
+          </p>
+          <div class="srv-details" id="srv3"
+               data-en="Serving families across Gulganj, Bijawar block, and neighboring villages along the Kanpur-Sagar Highway with patient-first comfort."
+               data-hi="गुलगंज, बिजावर ब्लॉक और कानपुर-सागर हाईवे के आसपास के गांवों के परिवारों के लिए मरीज़-केंद्रित देखभाल।">
+            Serving families across Gulganj, Bijawar block, and neighboring villages along the Kanpur-Sagar Highway with patient-first comfort.
+          </div>
+        </div>
+
+        <div class="service-card" onclick="toggleDropdown('srv4')">
+          <div class="srv-top">
+            <div class="srv-icon">♿</div>
+            <span class="srv-expand-badge" data-en="+ Details" data-hi="+ विवरण">+ Details</span>
+          </div>
+          <h3 data-en="Accessible Highway Facility" data-hi="सुगम हाईवे एवं पार्किंग सुविधा">Accessible Highway Facility</h3>
+          <p data-en="Wheelchair-accessible parking and easy highway entry for patients."
+             data-hi="मरीजों के लिए व्हीलचेयर-सुलभ पार्किंग और हाईवे से आसान पहुँच।">
+            Wheelchair-accessible parking and easy highway entry for patients.
+          </p>
+          <div class="srv-details" id="srv4"
+               data-en="Located directly at 15, Kanpur - Sagar Highway, Kidwai Nagar with dedicated wheelchair-accessible car parking for elderly and mobility-assisted visitors."
+               data-hi="15, कानपुर-सागर हाईवे, किदवई नगर पर स्थित, जहाँ बुजुर्ग और दिव्यांग मरीजों के लिए व्हीलचेयर-सुलभ कार पार्किंग उपलब्ध है।">
+            Located directly at 15, Kanpur - Sagar Highway, Kidwai Nagar with dedicated wheelchair-accessible car parking for elderly and mobility-assisted visitors.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Hospital Facilities & About Us -->
+  <section id="facilities">
+    <div class="container">
+      <div class="sec-head">
+        <span data-en="Why Choose Us" data-hi="हमारी विशेषताएं">Why Choose Us</span>
+        <h2 data-en="Hospital Facilities & About Jyoti Prakash Hospital" data-hi="अस्पताल की सुविधाएं और परिचय">
+          Hospital Facilities & About Jyoti Prakash Hospital
+        </h2>
+      </div>
+
+      <div class="facilities-grid">
+        <div class="fac-card gold">
+          <h4 data-en="🕒 Open All 7 Days" data-hi="🕒 सप्ताह के सभी 7 दिन खुला">🕒 Open All 7 Days</h4>
+          <p data-en="Monday to Sunday: 8:00 AM to 8:00 PM uninterrupted OPD & care."
+             data-hi="सोमवार से रविवार: सुबह 8:00 बजे से रात 8:00 बजे तक नियमित सेवा।">
+            Monday to Sunday: 8:00 AM to 8:00 PM uninterrupted OPD & care.
+          </p>
+        </div>
+
+        <div class="fac-card">
+          <h4 data-en="♿ Wheelchair-Accessible Parking" data-hi="♿ व्हीलचेयर-सुलभ पार्किंग">♿ Wheelchair-Accessible Parking</h4>
+          <p data-en="Hassle-free parking and smooth patient entry right at the hospital."
+             data-hi="अस्पताल परिसर में मरीजों और परिजनों के लिए आसान पार्किंग सुविधा।">
+            Hassle-free parking and smooth patient entry right at the hospital.
+          </p>
+        </div>
+
+        <div class="fac-card gold">
+          <h4 data-en="🛣️ Prime Highway Location" data-hi="🛣️ मुख्य हाईवे पर स्थित">🛣️ Prime Highway Location</h4>
+          <p data-en="15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj (471301)."
+             data-hi="15, कानपुर - सागर हाईवे, किदवई नगर, गुलगंज (471301)।">
+            15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj (471301).
+          </p>
+        </div>
+
+        <div class="fac-card">
+          <h4 data-en="🛡️ Patient Safety & Comfort" data-hi="🛡️ सुरक्षा और आराम को प्राथमिकता">🛡️ Patient Safety & Comfort</h4>
+          <p data-en="Clean environment, ethical guidance, and experienced medical staff."
+             data-hi="स्वच्छ वातावरण, सही चिकित्सीय सलाह और अनुभवी स्टाफ।">
+            Clean environment, ethical guidance, and experienced medical staff.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-card">
         <p data-en="Jyoti Prakash Hospital is a dedicated healthcare facility located in Gulganj, Chhatarpur, committed to providing high-quality medical care and surgical treatments to patients of all ages. Conveniently situated at 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, the hospital is easily accessible for both local residents and patients from neighboring towns. Backed by a team of experienced doctors who prioritize patient comfort and safety, we offer reliable medical consultations and treatments. Our facility features a wheelchair-accessible parking lot to ensure hassle-free visits for all patients. Jyoti Prakash Hospital operates seven days a week, from Monday to Sunday, between 8:00 AM and 8:00 PM."
            data-hi="ज्योति प्रकाश अस्पताल (Jyoti Prakash Hospital) गुलगंज, छतरपुर (मध्य प्रदेश) का एक प्रमुख और विश्वसनीय स्वास्थ्य सेवा केंद्र है, जो सभी आयु वर्ग के मरीजों को उच्च गुणवत्ता वाली चिकित्सा सुविधाएं प्रदान करने के लिए समर्पित है। 15, कानपुर-सागर हाईवे, किदवई नगर, गुलगंज में स्थित यह अस्पताल न केवल स्थानीय निवासियों बल्कि आसपास के शहरों और गांवों के मरीजों के लिए भी आसानी से सुलभ है। हमारी अनुभवी डॉक्टरों की टीम मरीजों के आराम और सुरक्षा को सर्वोच्च प्राथमिकता देते हुए सामान्य चिकित्सा परामर्श, उपचार और शल्य चिकित्सा (सर्जरी) जैसी सेवाएं प्रदान करती है। मरीजों और उनके परिजनों की सुविधा के लिए अस्पताल में व्हीलचेयर-सुलभ पार्किंग की व्यवस्था भी उपलब्ध है। यह अस्पताल सोमवार से रविवार तक प्रतिदिन सुबह 8:00 बजे से रात 8:00 बजे तक अपनी सेवाएं देता है।">
           Jyoti Prakash Hospital is a dedicated healthcare facility located in Gulganj, Chhatarpur, committed to providing high-quality medical care and surgical treatments to patients of all ages. Conveniently situated at 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, the hospital is easily accessible for both local residents and patients from neighboring towns. Backed by a team of experienced doctors who prioritize patient comfort and safety, we offer reliable medical consultations and treatments. Our facility features a wheelchair-accessible parking lot to ensure hassle-free visits for all patients. Jyoti Prakash Hospital operates seven days a week, from Monday to Sunday, between 8:00 AM and 8:00 PM.
         </p>
+      </div>
+    </div>
+  </section>
 
-        <div class="about-meta">
-          <div class="pill" data-en="✔ Experienced Medical Team" data-hi="✔ अनुभवी डॉक्टरों की टीम">✔ Experienced Medical Team</div>
-          <div class="pill" data-en="✔ All Age Groups Treated" data-hi="✔ सभी आयु वर्ग का इलाज">✔ All Age Groups Treated</div>
-          <div class="pill" data-en="✔ Open 7 Days (8 AM – 8 PM)" data-hi="✔ 7 दिन खुला (सुबह 8 – रात 8)">✔ Open 7 Days (8 AM – 8 PM)</div>
+  <!-- SECTION 4: Appointment Booking (Below Facilities & Above Locations/Questions) -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-wrapper">
+        <div class="booking-grid">
+          <div class="booking-info">
+            <h3 data-en="📅 Book Doctor Appointment" data-hi="📅 डॉक्टर अपॉइंटमेंट बुक करें">📅 Book Doctor Appointment</h3>
+            <p data-en="Reserve your OPD consultation slot in advance to avoid waiting time at Jyoti Prakash Hospital, Gulganj."
+               data-hi="ज्योति प्रकाश अस्पताल, गुलगंज में प्रतीक्षा से बचने के लिए पहले से अपना ओपीडी स्लॉट बुक करें।">
+              Reserve your OPD consultation slot in advance to avoid waiting time at Jyoti Prakash Hospital, Gulganj.
+            </p>
+
+            <div class="fee-box">
+              <strong data-en="⚡ Priority Slot Option (₹200 Booking Fee)" data-hi="⚡ प्रायोरिटी स्लॉट विकल्प (₹200 बुकिंग शुल्क)">
+                ⚡ Priority Slot Option (₹200 Booking Fee)
+              </strong>
+              <span style="font-size:0.88rem; color:#e2e8f0;"
+                    data-en="Choose between paying at the hospital reception or paying ₹200 online via UPI for priority consultation."
+                    data-hi="अस्पताल रिसेप्शन पर भुगतान चुनें या प्राथमिकता परामर्श के लिए UPI से ₹200 ऑनलाइन जमा करें।">
+                Choose between paying at the hospital reception or paying ₹200 online via UPI for priority consultation.
+              </span>
+            </div>
+
+            <p style="font-size:0.86rem; color:#cbd5e1;"
+               data-en="🕒 OPD Hours: Daily 8:00 AM – 8:00 PM (Monday to Sunday)"
+               data-hi="🕒 ओपीडी समय: प्रतिदिन सुबह 8:00 – रात 8:00 बजे (सोमवार से रविवार)">
+              🕒 OPD Hours: Daily 8:00 AM – 8:00 PM (Monday to Sunday)
+            </p>
+          </div>
+
+          <div class="booking-form-card">
+            <form onsubmit="submitBooking(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label data-en="Patient Name *" data-hi="मरीज़ का नाम *">Patient Name *</label>
+                  <input type="text" id="bName" required placeholder="Full Name / पूरा नाम" />
+                </div>
+                <div class="form-group">
+                  <label data-en="Age & Gender *" data-hi="उम्र और लिंग *">Age & Gender *</label>
+                  <input type="text" id="bAge" required placeholder="e.g. 35 / Male" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label data-en="Mobile Number *" data-hi="मोबाइल नंबर *">Mobile Number *</label>
+                  <input type="tel" id="bPhone" required placeholder="10-digit mobile number" />
+                </div>
+                <div class="form-group">
+                  <label data-en="Preferred Date *" data-hi="पसंदीदा तारीख *">Preferred Date *</label>
+                  <input type="date" id="bDate" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label data-en="Department / Doctor *" data-hi="विभाग / डॉक्टर *">Department / Doctor *</label>
+                <select id="bDept">
+                  <option value="General Medicine Consultation">General Medicine Consultation (सामान्य चिकित्सा)</option>
+                  <option value="Surgical Consultation">Surgical Consultation (शल्य चिकित्सा / सर्जरी)</option>
+                  <option value="Child / Senior Health Checkup">Child / Senior Health Checkup (बच्चे / बुजुर्ग जांच)</option>
+                </select>
+              </div>
+
+              <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--navy); margin-bottom:6px;"
+                     data-en="Booking Payment Mode:" data-hi="बुकिंग भुगतान माध्यम:">
+                Booking Payment Mode:
+              </label>
+              <div class="payment-options">
+                <div class="pay-choice active" id="optPayHospital" onclick="selectPayMode('hospital')"
+                     data-en="🏥 Pay at Hospital" data-hi="🏥 अस्पताल में भुगतान">
+                  🏥 Pay at Hospital
+                </div>
+                <div class="pay-choice" id="optPayOnline" onclick="selectPayMode('online')"
+                     data-en="💳 Pay ₹200 Online (UPI)" data-hi="💳 ₹200 ऑनलाइन भुगतान (UPI)">
+                  💳 Pay ₹200 Online (UPI)
+                </div>
+              </div>
+
+              <div class="upi-panel" id="upiPanel">
+                <strong data-en="UPI Payment Details (₹200 Priority Booking):" data-hi="UPI भुगतान विवरण (₹200 प्रायोरिटी बुकिंग):">
+                  UPI Payment Details (₹200 Priority Booking):
+                </strong>
+                <p style="margin-top:4px;">
+                  UPI ID: <strong id="hospitalUpiText">hospital-upi@bank</strong> (Update Official UPI ID)<br>
+                  <span data-en="After clicking Book below, complete ₹200 payment and share screenshot on WhatsApp."
+                        data-hi="नीचे बुक बटन दबाने के बाद ₹200 का भुगतान करें और WhatsApp पर स्क्रीनशॉट भेजें।">
+                    After clicking Book below, complete ₹200 payment and share screenshot on WhatsApp.
+                  </span>
+                </p>
+              </div>
+
+              <button type="submit" class="btn-submit" data-en="Confirm Appointment on WhatsApp" data-hi="WhatsApp पर अपॉइंटमेंट कन्फर्म करें">
+                Confirm Appointment on WhatsApp
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section id="services" style="background: #f1f5f9;">
+  <!-- SECTION 5: Locations Dropdown & Separate General Questions Form -->
+  <section id="location-questions" style="background: #f1f5f9;">
     <div class="container">
-      <div class="section-title">
-        <span data-en="Our Services" data-hi="हमारी सेवाएं">Our Services</span>
-        <h2 data-en="Core Healthcare Facilities" data-hi="प्रमुख चिकित्सा सुविधाएं">Core Healthcare Facilities</h2>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">🩺</div>
-          <h3 data-en="General Medicine & Consultation" data-hi="सामान्य चिकित्सा एवं परामर्श">General Medicine & Consultation</h3>
-          <p data-en="Accurate diagnosis, fever & infection management, blood pressure, diabetes, and routine health checkups."
-             data-hi="बुखार, संक्रमण, ब्लड प्रेशर, शुगर और अन्य सामान्य बीमारियों का सटीक परामर्श और विश्वसनीय उपचार।">
-            Accurate diagnosis, fever & infection management, blood pressure, diabetes, and routine health checkups.
-          </p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">🏥</div>
-          <h3 data-en="Surgical Treatments" data-hi="शल्य चिकित्सा (सर्जरी)">Surgical Treatments</h3>
-          <p data-en="Safe and reliable surgical care performed by experienced doctors with complete focus on patient safety."
-             data-hi="अनुभवी डॉक्टरों द्वारा मरीजों की सुरक्षा और आराम को प्राथमिकता देते हुए शल्य चिकित्सा सुविधा।">
-            Safe and reliable surgical care performed by experienced doctors with complete focus on patient safety.
-          </p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">👨‍👩‍👧‍👦</div>
-          <h3 data-en="All-Age Family Healthcare" data-hi="सभी आयु वर्ग की देखभाल">All-Age Family Healthcare</h3>
-          <p data-en="Comprehensive medical support tailored for children, adults, and senior citizens from Gulganj and nearby villages."
-             data-hi="गुलगंज और आसपास के गांवों के बच्चों, युवाओं और बुजुर्गों के लिए समर्पित स्वास्थ्य सेवाएं।">
-            Comprehensive medical support tailored for children, adults, and senior citizens from Gulganj and nearby villages.
-          </p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">♿</div>
-          <h3 data-en="Wheelchair-Accessible Parking" data-hi="व्हीलचेयर-सुलभ पार्किंग">Wheelchair-Accessible Parking</h3>
-          <p data-en="Convenient highway entry and wheelchair-friendly parking space for elderly and differently-abled patients."
-             data-hi="बुजुर्ग और दिव्यांग मरीजों की आसान आवाजाही के लिए व्हीलचेयर-सुलभ पार्किंग व्यवस्था।">
-            Convenient highway entry and wheelchair-friendly parking space for elderly and differently-abled patients.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact & Map -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-title">
-        <span data-en="Visit or Contact Us" data-hi="संपर्क और लोकेशन">Visit or Contact Us</span>
-        <h2 data-en="Hospital Address & Patient Enquiry" data-hi="अस्पताल का पता और अपॉइंटमेंट पूछताछ">
-          Hospital Address & Patient Enquiry
+      <div class="sec-head">
+        <span data-en="Reach Us" data-hi="हम तक पहुँचें">Reach Us</span>
+        <h2 data-en="Hospital Location & General Questions" data-hi="अस्पताल लोकेशन और सामान्य पूछताछ">
+          Hospital Location & General Questions
         </h2>
       </div>
 
-      <div class="contact-grid">
-        <!-- Address & Map -->
-        <div class="card-panel">
-          <h3 data-en="Hospital Details" data-hi="अस्पताल विवरण">Hospital Details</h3>
-          <ul class="info-list">
-            <li>
-              <strong data-en="Hospital Name:" data-hi="अस्पताल का नाम:">Hospital Name:</strong>
-              <span data-en="Jyoti Prakash Hospital" data-hi="ज्योति प्रकाश अस्पताल (Jyoti Prakash Hospital)">Jyoti Prakash Hospital</span>
-            </li>
-            <li>
-              <strong data-en="Full Address:" data-hi="पूरा पता:">Full Address:</strong>
-              <span data-en="15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Dist. Chhatarpur, Madhya Pradesh - 471301"
-                    data-hi="15, कानपुर - सागर हाईवे, किदवई नगर, गुलगंज, जिला छतरपुर, मध्य प्रदेश - 471301">
-                15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Dist. Chhatarpur, Madhya Pradesh - 471301
-              </span>
-            </li>
-            <li>
-              <strong data-en="Opening Hours:" data-hi="खुलने का समय:">Opening Hours:</strong>
-              <span data-en="Monday – Sunday (All 7 Days): 8:00 AM – 8:00 PM"
-                    data-hi="सोमवार से रविवार (सभी 7 दिन): सुबह 8:00 बजे से रात 8:00 बजे तक">
-                Monday – Sunday (All 7 Days): 8:00 AM – 8:00 PM
-              </span>
-            </li>
-            <li>
-              <strong data-en="Contact Phone / Email:" data-hi="संपर्क नंबर / ईमेल:">Contact Phone / Email:</strong>
-              <span id="displayPhone">+91-XXXXXXXXXX (Update Hospital Number)</span>
-            </li>
-          </ul>
+      <div class="bottom-grid">
+        <!-- Location Dropdown + Map -->
+        <div class="panel-card">
+          <h3 data-en="📍 Hospital Location & Directions" data-hi="📍 अस्पताल का पता और मैप">📍 Hospital Location & Directions</h3>
+
+          <select class="loc-select" id="branchSelector" onchange="updateLocationInfo()">
+            <option value="gulganj">Main Hospital — Kidwai Nagar, Gulganj (Chhatarpur)</option>
+          </select>
+
+          <div class="loc-details" id="locDetailsBox">
+            <p><strong data-en="Address:" data-hi="पता:">Address:</strong> 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Dist. Chhatarpur, MP - 471301</p>
+            <p style="margin-top:6px;"><strong data-en="Timings:" data-hi="समय:">Timings:</strong> Monday – Sunday, 8:00 AM – 8:00 PM</p>
+            <p style="margin-top:6px;"><strong data-en="Parking:" data-hi="पार्किंग:">Parking:</strong> Wheelchair-accessible car parking available</p>
+          </div>
 
           <iframe
-            class="map-frame"
+            class="map-embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Gulganj%2C%20Chhatarpur%2C%20Madhya%20Pradesh%20471301&t=&z=14&ie=UTF8&iwloc=&output=embed">
+            src="https://maps.google.com/maps?q=15%2C%20Kanpur%20-%20Sagar%20Highway%2C%20Kidwai%20Nagar%2C%20Gulganj%2C%20Chhatarpur%2C%20Madhya%20Pradesh%20471301&t=&z=14&ie=UTF8&iwloc=&output=embed">
           </iframe>
         </div>
 
-        <!-- Enquiry Form -->
-        <div class="card-panel">
-          <h3 data-en="Quick Consultation Enquiry" data-hi="त्वरित परामर्श / अपॉइंटमेंट फॉर्म">Quick Consultation Enquiry</h3>
-          <form onsubmit="sendToWhatsApp(event)">
+        <!-- Separate General Questions Box -->
+        <div class="panel-card">
+          <h3 data-en="💬 Ask a General Question" data-hi="💬 कोई सामान्य सवाल पूछें">💬 Ask a General Question</h3>
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;"
+             data-en="Have a question about treatments, surgery, or timings? Send your query directly to our helpdesk."
+             data-hi="इलाज, सर्जरी या समय के बारे में कोई सवाल है? सीधे हमारे हेल्पडेस्क को संदेश भेजें।">
+            Have a question about treatments, surgery, or timings? Send your query directly to our helpdesk.
+          </p>
+
+          <form onsubmit="submitQuestion(event)">
             <div class="form-group">
-              <label data-en="Patient Name *" data-hi="मरीज़ का नाम *">Patient Name *</label>
-              <input type="text" id="pName" required placeholder="Enter full name / पूरा नाम लिखें" />
+              <label data-en="Your Name *" data-hi="आपका नाम *">Your Name *</label>
+              <input type="text" id="qName" required placeholder="Enter your name" />
             </div>
 
             <div class="form-group">
               <label data-en="Mobile Number *" data-hi="मोबाइल नंबर *">Mobile Number *</label>
-              <input type="tel" id="pPhone" required placeholder="10-digit mobile number" />
+              <input type="tel" id="qPhone" required placeholder="10-digit mobile number" />
             </div>
 
             <div class="form-group">
-              <label data-en="Department / Purpose" data-hi="विभाग / उद्देश्य">Department / Purpose</label>
-              <select id="pService">
-                <option value="General Consultation">General Consultation (सामान्य परामर्श)</option>
-                <option value="Surgical Consultation">Surgical Consultation (सर्जरी परामर्श)</option>
-                <option value="Health Checkup">Routine Health Checkup (स्वास्थ्य जांच)</option>
-              </select>
+              <label data-en="Your Question *" data-hi="आपका सवाल *">Your Question *</label>
+              <textarea id="qText" rows="4" required placeholder="Write your question here..."></textarea>
             </div>
 
-            <div class="form-group">
-              <label data-en="Symptoms or Message" data-hi="समस्या या संदेश">Symptoms or Message</label>
-              <textarea id="pMsg" rows="3" placeholder="Briefly describe health concern or preferred visit time..."></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn" data-en="Send Enquiry on WhatsApp" data-hi="व्हाट्सएप पर पूछताछ भेजें">
-              Send Enquiry on WhatsApp
+            <button type="submit" class="btn-submit" data-en="Send Question on WhatsApp" data-hi="WhatsApp पर सवाल भेजें">
+              Send Question on WhatsApp
             </button>
           </form>
-
-          <div class="note-box" data-en="Note: Hospital desk operates 8:00 AM – 8:00 PM daily. Wheelchair parking available at entrance."
-               data-hi="नोट: अस्पताल प्रतिदिन सुबह 8:00 से रात 8:00 बजे तक खुला रहता है। प्रवेश द्वार पर व्हीलचेयर पार्किंग उपलब्ध है।">
-            Note: Hospital desk operates 8:00 AM – 8:00 PM daily. Wheelchair parking available at entrance.
-          </div>
         </div>
       </div>
     </div>
@@ -809,50 +1133,108 @@
   <!-- Footer -->
   <footer>
     <p>
-      <strong>Jyoti Prakash Hospital</strong> — 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (M.P.) 471301
+      <strong>Jyoti Prakash Hospital</strong> • 15, Kanpur - Sagar Highway, Kidwai Nagar, Gulganj, Chhatarpur (M.P.) - 471301
     </p>
-    <p style="margin-top: 6px; font-size: 0.82rem;">
-      © 2026 Jyoti Prakash Hospital. All Rights Reserved.
+    <p style="margin-top:6px; font-size:0.82rem;">
+      Open Monday – Sunday (8:00 AM – 8:00 PM) • © 2026 Jyoti Prakash Hospital
     </p>
   </footer>
 
   <script>
-    // अस्पताल का व्हाट्सएप नंबर यहाँ अपडेट करें (बिना + या स्पेस के, जैसे 9198XXXXXXXX)
-    const HOSPITAL_WHATSAPP = "910000000000";
+    // 1. Update Hospital's Official WhatsApp Number & UPI ID below before final handover:
+    const HOSPITAL_WHATSAPP = "910000000000"; // Example: "919826012345"
+    const HOSPITAL_UPI_ID = "hospital-upi@bank";
 
     let currentLang = "en";
+    let selectedPaymentMode = "hospital";
 
-    function toggleLanguage() {
+    // Set minimum date for booking to today
+    const dateInput = document.getElementById("bDate");
+    if (dateInput) {
+      dateInput.min = new Date().toISOString().split("T")[0];
+    }
+
+    function toggleLang() {
       currentLang = currentLang === "en" ? "hi" : "en";
-      const btn = document.getElementById("langToggle");
-      btn.textContent = currentLang === "en" ? "हिंदी में देखें" : "View in English";
+      document.getElementById("langBtn").textContent =
+        currentLang === "en" ? "हिंदी में देखें" : "View in English";
 
-      document.querySelectorAll("[data-en]").forEach(el => {
+      document.querySelectorAll("[data-en]").forEach((el) => {
         el.textContent = el.getAttribute(`data-${currentLang}`);
       });
     }
 
-    function sendToWhatsApp(e) {
-      e.preventDefault();
-      const name = document.getElementById("pName").value.trim();
-      const phone = document.getElementById("pPhone").value.trim();
-      const service = document.getElementById("pService").value;
-      const msg = document.getElementById("pMsg").value.trim();
+    function toggleDropdown(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.toggle("open");
+      }
+    }
 
+    function selectPayMode(mode) {
+      selectedPaymentMode = mode;
+      document.getElementById("optPayHospital").classList.toggle("active", mode === "hospital");
+      document.getElementById("optPayOnline").classList.toggle("active", mode === "online");
+      document.getElementById("upiPanel").classList.toggle("show", mode === "online");
+    }
+
+    function checkConfigured() {
       if (HOSPITAL_WHATSAPP === "910000000000") {
-        alert(currentLang === "en"
-          ? "Please update the hospital's official WhatsApp number in the code before going live."
-          : "कृपया वेबसाइट लाइव करने से पहले कोड में अस्पताल का आधिकारिक WhatsApp नंबर अपडेट करें।");
-        return;
+        alert(
+          currentLang === "en"
+            ? "Demo Mode: Please add Jyoti Prakash Hospital's official WhatsApp number in the code."
+            : "डेमो मोड: कृपया कोड में ज्योति प्रकाश अस्पताल का आधिकारिक WhatsApp नंबर जोड़ें।"
+        );
+        return false;
+      }
+      return true;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      if (!checkConfigured()) return;
+
+      const name = document.getElementById("bName").value.trim();
+      const age = document.getElementById("bAge").value.trim();
+      const phone = document.getElementById("bPhone").value.trim();
+      const date = document.getElementById("bDate").value;
+      const dept = document.getElementById("bDept").value;
+      const payText =
+        selectedPaymentMode === "online"
+          ? "₹200 Online Priority Booking (UPI)"
+          : "Pay at Hospital Reception";
+
+      const msg =
+        `*APPOINTMENT BOOKING - Jyoti Prakash Hospital*%0A` +
+        `*Patient:* ${encodeURIComponent(name)} (${encodeURIComponent(age)})%0A` +
+        `*Mobile:* ${encodeURIComponent(phone)}%0A` +
+        `*Date:* ${encodeURIComponent(date)}%0A` +
+        `*Department:* ${encodeURIComponent(dept)}%0A` +
+        `*Payment Mode:* ${encodeURIComponent(payText)}`;
+
+      if (selectedPaymentMode === "online" && HOSPITAL_UPI_ID !== "hospital-upi@bank") {
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(HOSPITAL_UPI_ID)}&pn=Jyoti%20Prakash%20Hospital&am=200&cu=INR`;
+        window.open(upiUrl, "_blank");
       }
 
-      const text = `*New Patient Enquiry - Jyoti Prakash Hospital*%0A` +
-                   `*Name:* ${encodeURIComponent(name)}%0A` +
-                   `*Mobile:* ${encodeURIComponent(phone)}%0A` +
-                   `*Service:* ${encodeURIComponent(service)}%0A` +
-                   `*Details:* ${encodeURIComponent(msg || "N/A")}`;
+      window.open(`https://wa.me/${HOSPITAL_WHATSAPP}?text=${msg}`, "_blank");
+    }
 
-      window.open(`https://wa.me/${HOSPITAL_WHATSAPP}?text=${text}`, "_blank");
+    function submitQuestion(e) {
+      e.preventDefault();
+      if (!checkConfigured()) return;
+
+      const name = document.getElementById("qName").value.trim();
+      const phone = document.getElementById("qPhone").value.trim();
+      const question = document.getElementById("qText").value.trim();
+
+      const msg =
+        `*GENERAL QUESTION - Jyoti Prakash Hospital*%0A` +
+        `*Name:* ${encodeURIComponent(name)}%0A` +
+        `*Mobile:* ${encodeURIComponent(phone)}%0A` +
+        `*Question:* ${encodeURIComponent(question)}`;
+
+      window.open(`https://wa.me/${HOSPITAL_WHATSAPP}?text=${msg}`, "_blank");
     }
   </script>
 </body>
